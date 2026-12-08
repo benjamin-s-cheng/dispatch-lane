@@ -1,0 +1,53 @@
+services:
+  classifier:
+    image: python:3.12-slim
+    working_dir: /srv
+    volumes:
+      - .:/srv
+    environment:
+      PORT: "8201"
+    command: python -m lane.services.classifier
+  policy:
+    image: python:3.12-slim
+    working_dir: /srv
+    volumes:
+      - .:/srv
+    environment:
+      PORT: "8202"
+    command: python -m lane.services.policy
+  responder:
+    image: python:3.12-slim
+    working_dir: /srv
+    volumes:
+      - .:/srv
+    environment:
+      PORT: "8203"
+      LANE_DB: /srv/var/lane.sqlite
+    command: python -m lane.services.responder
+  worker:
+    image: python:3.12-slim
+    working_dir: /srv
+    volumes:
+      - .:/srv
+    environment:
+      LANE_DB: /srv/var/lane.sqlite
+      LANE_LOG: /srv/var/oncall.log
+    command: python -m lane.services.worker
+  gateway:
+    image: python:3.12-slim
+    working_dir: /srv
+    volumes:
+      - .:/srv
+    environment:
+      PORT: "8200"
+      CLASSIFIER_URL: http://classifier:8201
+      POLICY_URL: http://policy:8202
+      RESPONDER_URL: http://responder:8203
+    command: python -m lane.services.gateway
+    ports:
+      - "8200:8200"
+    depends_on:
+      - classifier
+      - policy
+      - responder
+      - worker

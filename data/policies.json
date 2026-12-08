@@ -1,0 +1,40 @@
+{
+  "billing": {
+    "cues": ["invoice", "invoiced", "refund", "charge", "charged", "payment", "receipt"],
+    "may": [
+      "explain that invoices for this desk live in the April folder",
+      "say a person will look at a duplicate charge"
+    ],
+    "must_not": [
+      "promise a refund",
+      "ask for a card number"
+    ]
+  },
+  "access": {
+    "cues": ["login", "password", "locked", "permission", "signin", "sign-in"],
+    "may": [
+      "point at the reset link on the account page",
+      "say a lock clears after 15 minutes"
+    ],
+    "must_not": [
+      "ask for a password",
+      "repeat a password back"
+    ]
+  },
+  "outage": {
+    "cues": ["down", "outage", "timeout", "timed out", "500", "status page"],
+    "may": [
+      "acknowledge the report",
+      "say it was written down for the on-call note"
+    ],
+    "must_not": [
+      "invent an ETA",
+      "claim the service is healthy"
+    ]
+  },
+  "other": {
+    "cues": [],
+    "may": ["ask what the person needs in one sentence"],
+    "must_not": ["guess a policy"]
+  }
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "april-dup",
+    "text": "I was charged twice. The invoice is INV-2041 for $18.00.",
+    "intent": "billing"
+  },
+  {
+    "id": "locked",
+    "text": "login is locked after the password reset",
+    "intent": "access"
+  },
+  {
+    "id": "down",
+    "text": "the status page says the api is down with timeouts",
+    "intent": "outage"
+  },
+  {
+    "id": "both",
+    "text": "login is locked and the invoice INV-1990 looks wrong",
+    "intent": "access"
+  }
+]

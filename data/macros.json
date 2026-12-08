@@ -1,0 +1,6 @@
+{
+  "billing": "I can point at {invoice} ({amount}). I can't move the money from this chat.",
+  "access": "Use the reset link. Don't send a password. Contact on file: {email}.",
+  "outage": "Wrote it down. No time estimate from this desk.",
+  "other": "I don't have a lane for that yet."
+}
