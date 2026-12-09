@@ -27,3 +27,7 @@ python scripts/up.py
 Intents and the allowed language live in `data/policies.json`. Playbooks, tickets, SLA, and message threads are in `docs/architecture.md`.
 
 Python 3.10+, standard library only.
+
+## Framework modules
+
+A FastAPI app lives in `framework_app` next to the stdlib services. Run it with `uvicorn framework_app.main:app` after installing `requirements.txt`. Each router validates a command, applies the refusal policy, and keeps rows in memory.
